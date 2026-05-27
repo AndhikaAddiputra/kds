@@ -1,3 +1,12 @@
+---
+title: Molpk Sim
+emoji: 🏆
+colorFrom: yellow
+colorTo: indigo
+sdk: docker
+pinned: false
+---
+
 # MolPK-Sim
 
 **Molar-Aware Pharmacokinetic Concentration Simulator**
