@@ -34,3 +34,8 @@ export interface SimulationResult {
 }
 
 export type TherapeuticStatus = "terapeutik" | "sub-terapeutik" | "toksik";
+
+export interface Insight {
+  type: "success" | "warning" | "danger" | "info";
+  message: string;
+}

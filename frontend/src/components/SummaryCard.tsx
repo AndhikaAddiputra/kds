@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
-import type { Drug, SimulationResult, TherapeuticStatus } from "../types";
+import type { Drug, Insight, SimulationResult, TherapeuticStatus } from "../types";
+import { generateInsights } from "../lib/insights";
 
 interface SummaryCardProps {
   result: SimulationResult;
@@ -23,9 +24,19 @@ const statusConfig: Record<
   toksik: { label: "Toxic", variant: "danger" },
 };
 
+function borderColor(type: Insight["type"]): string {
+  switch (type) {
+    case "success": return "border-green-500";
+    case "warning": return "border-yellow-500";
+    case "danger": return "border-red-500";
+    case "info": return "border-blue-400";
+  }
+}
+
 export function SummaryCard({ result, drug, doseMgKg }: SummaryCardProps) {
   const status = getStatus(result.cmax_umol_L, drug);
   const cfg = statusConfig[status];
+  const insights = generateInsights(result, drug);
 
   const rows = [
     { label: "Dose", value: `${doseMgKg} mg/kg` },
@@ -61,40 +72,23 @@ export function SummaryCard({ result, drug, doseMgKg }: SummaryCardProps) {
 
       <Card className="bg-gray-50 border-gray-200">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm text-gray-700 flex items-center gap-2">
-            <span className="text-base">What Do These Metrics Mean?</span>
+          <CardTitle className="text-sm text-gray-700">
+            Insights
           </CardTitle>
         </CardHeader>
-        <CardContent className="text-xs text-gray-600 space-y-2 pt-0">
-          <p>
-            <strong>C0</strong> — Initial plasma concentration immediately
-            after IV bolus. Derived from dose / volume of distribution.
-          </p>
-          <p>
-            <strong>Cmax</strong> — Peak concentration reached. For IV this
-            equals C0; for oral it occurs after absorption is complete.
-          </p>
-          <p>
-            <strong>Tmax</strong> — Time at which Cmax occurs. Indicates
-            how fast the drug is absorbed (oral) or distributed.
-          </p>
-          <p>
-            <strong>AUC</strong> — Area Under the Curve. Reflects total
-            drug exposure over time (proportional to bioavailability).
-          </p>
-          <p>
-            <strong>t½ (half-life)</strong> — Time for concentration to
-            drop by 50%. Determined by elimination rate: t½ = ln(2) / ke.
-          </p>
-          <p className="pt-1 border-t border-gray-200">
-            <strong>Status</strong> —{" "}
-            <span className="text-green-600">Therapeutic</span>: Cmax is
-            within range.{" "}
-            <span className="text-yellow-600">Sub-therapeutic</span>: Cmax
-            is below MEC — may be ineffective.{" "}
-            <span className="text-red-600">Toxic</span>: Cmax exceeds the
-            toxic threshold — risk of adverse effects.
-          </p>
+        <CardContent className="text-xs text-gray-700 space-y-3 pt-0">
+          {insights.length === 0 ? (
+            <p className="text-gray-400 italic">No insights available.</p>
+          ) : (
+            insights.map((insight, i) => (
+              <div
+                key={i}
+                className={`border-l-2 ${borderColor(insight.type)} pl-3 py-0.5 leading-relaxed`}
+              >
+                {insight.message}
+              </div>
+            ))
+          )}
         </CardContent>
       </Card>
     </>

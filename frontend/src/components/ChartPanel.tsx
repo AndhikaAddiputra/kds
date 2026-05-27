@@ -21,6 +21,41 @@ export function ChartPanel({ result, drug, loading }: ChartPanelProps) {
 
   const shapes: Record<string, unknown>[] = [];
   const annotations: Record<string, unknown>[] = [];
+  const maxConc = Math.max(...concentration);
+  const yTop = Math.max(maxConc, drug.toxic_threshold_umol_L, mtcTherapeutic) * 1.15;
+
+  shapes.push(
+    {
+      type: "rect",
+      x0: t[0],
+      x1: t[t.length - 1],
+      y0: 0,
+      y1: mec,
+      fillcolor: "rgba(250, 200, 50, 0.08)",
+      line: { width: 0 },
+      layer: "below",
+    },
+    {
+      type: "rect",
+      x0: t[0],
+      x1: t[t.length - 1],
+      y0: mec,
+      y1: Math.min(mtcTherapeutic, drug.toxic_threshold_umol_L),
+      fillcolor: "rgba(0, 180, 80, 0.10)",
+      line: { width: 0 },
+      layer: "below",
+    },
+    {
+      type: "rect",
+      x0: t[0],
+      x1: t[t.length - 1],
+      y0: drug.toxic_threshold_umol_L,
+      y1: yTop,
+      fillcolor: "rgba(220, 50, 50, 0.10)",
+      line: { width: 0 },
+      layer: "below",
+    },
+  );
 
   shapes.push({
     type: "line",
@@ -99,7 +134,7 @@ export function ChartPanel({ result, drug, loading }: ChartPanelProps) {
       layout={{
         title: { text: `PK Simulation: ${drug.name}` },
         xaxis: { title: { text: "Time (h)" }, gridcolor: "lightgray" },
-        yaxis: { title: { text: "Concentration (µmol/L)" }, gridcolor: "lightgray" },
+        yaxis: { title: { text: "Concentration (µmol/L)" }, gridcolor: "lightgray", range: [0, yTop] },
         shapes,
         annotations,
         legend: { x: 0.02, y: 0.98, bgcolor: "rgba(255,255,255,0.8)" },

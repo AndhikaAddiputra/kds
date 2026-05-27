@@ -172,7 +172,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
       <footer className="bg-slate-50 border-t py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-gray-500 text-sm">
-            © 2024 MolPK-Sim Project. Built for educational and research purposes.
+            © 2026 MolPK-Sim Project. Built for educational and research purposes.
           </p>
         </div>
       </footer>

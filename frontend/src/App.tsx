@@ -83,7 +83,7 @@ function App() {
       <header className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => setShowLanding(true)}>
-            <span className="text-2xl">🧪</span>
+            <span className="text-2xl"></span>
             <h1 className="text-xl font-bold">MolPK-Sim</h1>
             <span className="text-sm text-muted-foreground hidden sm:inline border-l pl-3 ml-1">
               Molar-Aware Pharmacokinetic Concentration Simulator
