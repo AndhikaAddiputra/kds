@@ -16,5 +16,5 @@ RUN npm run build --prefix frontend
 COPY backend/ backend/
 COPY molpksim/ molpksim/
 
-EXPOSE 8080
-CMD uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}
+EXPOSE 7860
+CMD uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-7860}
